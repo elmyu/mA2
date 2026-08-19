@@ -1,0 +1,249 @@
+﻿* {
+  box-sizing: border-box;
+}
+
+:root {
+  font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  color: #1f2937;
+  background: #f4f7fb;
+  line-height: 1.5;
+  font-weight: 400;
+}
+
+html, body, #app {
+  margin: 0;
+  min-height: 100%;
+  height: 100%;
+}
+
+body {
+  background: linear-gradient(180deg, #edf7ff 0%, #f6f8fb 100%);
+}
+
+button, input, textarea, select {
+  font: inherit;
+}
+
+.app-shell {
+  min-height: 100vh;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 32px;
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(15, 23, 42, 0.06);
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.04);
+}
+
+.topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-mini {
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  color: #fff;
+  background: linear-gradient(135deg, #2db7ff, #1c7dff);
+  font-weight: 700;
+}
+
+.eyebrow {
+  margin: 0;
+  letter-spacing: 0.12em;
+  font-size: 11px;
+  color: #7aa0c3;
+  text-transform: uppercase;
+}
+
+.app-main {
+  padding: 24px;
+}
+
+.page-wrap {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.panel {
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  border-radius: 20px;
+  padding: 20px;
+  box-shadow: 0 14px 28px rgba(15, 23, 42, 0.06);
+}
+
+.panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+.panel-header.compact {
+  margin-bottom: 14px;
+}
+
+.panel-header h2,
+.panel-header h3 {
+  margin: 4px 0 0;
+}
+
+.login-page {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 24px;
+}
+
+.login-card {
+  width: min(520px, 100%);
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 28px;
+  box-shadow: 0 30px 70px rgba(59, 130, 246, 0.14);
+  padding: 30px 28px 20px;
+}
+
+.brand-wrap {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 12px;
+}
+
+.brand-icon {
+  width: 58px;
+  height: 58px;
+  border-radius: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  font-weight: 700;
+  color: white;
+  background: linear-gradient(135deg, #1ea1ff, #4787ff);
+}
+
+.brand-wrap h1 {
+  margin: 4px 0 0;
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+}
+
+.demo-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 20px 0 14px;
+}
+
+.login-form {
+  margin-top: 12px;
+}
+
+.full-width {
+  width: 100%;
+}
+
+.tiny-note {
+  margin-top: 18px;
+  color: #64748b;
+  font-size: 12px;
+  text-align: center;
+}
+
+.wave-chart {
+  width: 100%;
+  height: 260px;
+  border-radius: 14px;
+  background: #f7fbff;
+  border: 1px solid rgba(59, 130, 246, 0.1);
+}
+
+.record-list {
+  margin-top: 20px;
+}
+
+.schedule-item,
+.log-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: #f8fbff;
+  border: 1px solid #eaf1fb;
+  margin-bottom: 8px;
+}
+
+.side-panel {
+  margin-bottom: 20px;
+}
+
+.device-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+}
+
+.device-card {
+  padding: 14px;
+  border-radius: 16px;
+  background: #f7f9ff;
+  border: 1px solid rgba(148, 163, 184, 0.15);
+}
+
+.device-card.online {
+  border-left: 5px solid #13c2c2;
+}
+
+.device-card.fault {
+  border-left: 5px solid #ff4d4f;
+}
+
+.device-card.calibrating {
+  border-left: 5px solid #faad14;
+}
+
+.device-name {
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.device-meta {
+  color: #64748b;
+  font-size: 12px;
+}
+
+.device-status {
+  margin: 10px 0;
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.mt-12 { margin-top: 12px; }
+.mt-20 { margin-top: 20px; }
+
+@media (max-width: 768px) {
+  .app-main {
+    padding: 18px;
+  }
+
+  .topbar {
+    padding: 12px 18px;
+  }
+
+  .topbar-links {
+    display: flex;
+    gap: 8px;
+  }
+}
