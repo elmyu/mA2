@@ -28,16 +28,25 @@ AI_T1/
 
 ## 运行方式
 
-### 1. 启动后端
+### 一键启动（推荐）
+
+```powershell
+cd D:\AISpace\ProjectALL\majorAssignment\TRY\AI_T1
+powershell -ExecutionPolicy Bypass -File .\scripts\start-dev.ps1
+```
+
+### 手动启动
+
+#### 1. 启动后端
 
 ```powershell
 cd D:\AISpace\ProjectALL\majorAssignment\TRY\AI_T1\backend
-.\.venv\bin\python run.py
+python run.py
 ```
 
 后端默认监听 `http://127.0.0.1:5002`。
 
-### 2. 启动前端
+#### 2. 启动前端
 
 ```powershell
 cd D:\AISpace\ProjectALL\majorAssignment\TRY\AI_T1\frontend
@@ -46,6 +55,10 @@ npm run dev -- --host 0.0.0.0 --port 4177
 ```
 
 前端访问地址：`http://127.0.0.1:4177`。
+
+### 登录入口
+
+访问 `http://127.0.0.1:4177/#/login` 进入登录页。
 
 ## 默认演示账号
 
