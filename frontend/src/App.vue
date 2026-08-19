@@ -12,6 +12,27 @@ const user = computed(() => {
 
 const isLoginPage = computed(() => route.name === 'login')
 
+const menuMap = {
+  patient: [
+    { label: '我的健康档案', to: '/patient' },
+    { label: '医生时间查看', to: '/patient' },
+  ],
+  doctor: [
+    { label: '患者信息调阅', to: '/doctor' },
+    { label: '设备台账看板', to: '/doctor' },
+    { label: '设备预约', to: '/doctor' },
+  ],
+  admin: [
+    { label: '系统用户管理', to: '/admin' },
+    { label: '设备物资维护', to: '/admin' },
+  ],
+}
+
+const currentMenus = computed(() => {
+  if (!user.value) return []
+  return menuMap[user.value.role] || []
+})
+
 function logout() {
   localStorage.removeItem('mini-bme-user')
   localStorage.removeItem('mini-bme-token')
@@ -31,19 +52,43 @@ function goToRoleHome() {
     <header v-if="!isLoginPage" class="topbar">
       <div class="topbar-left">
         <div class="brand-mini">M</div>
-        <div>
+        <div class="brand-text">
           <p class="eyebrow">Mini BME-Hub</p>
-          <strong>医疗设备管理平台</strong>
+          <strong>医疗信息管理系统</strong>
         </div>
       </div>
 
-      <nav v-if="user" class="topbar-links">
-        <el-button text @click="goToRoleHome">主页</el-button>
-        <el-button text @click="logout">退出登录</el-button>
-      </nav>
+      <div v-if="user" class="topbar-right">
+        <div class="user-chip">
+          {{ user.real_name }}（{{ user.role === 'patient' ? '患者' : user.role === 'doctor' ? '医生' : '管理员' }}）
+        </div>
+        <nav class="topbar-links">
+          <el-button text @click="goToRoleHome">主页</el-button>
+          <el-button text @click="logout">退出登录</el-button>
+        </nav>
+      </div>
     </header>
 
-    <main class="app-main">
+    <div v-if="!isLoginPage" class="workspace-shell">
+      <aside class="workspace-sidebar">
+        <div class="sidebar-title">功能导航</div>
+        <router-link
+          v-for="item in currentMenus"
+          :key="item.label"
+          :to="item.to"
+          class="sidebar-item"
+          active-class="active"
+        >
+          {{ item.label }}
+        </router-link>
+      </aside>
+
+      <main class="app-main">
+        <router-view />
+      </main>
+    </div>
+
+    <main v-else class="app-main login-shell">
       <router-view />
     </main>
   </div>
