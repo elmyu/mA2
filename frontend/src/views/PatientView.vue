@@ -27,21 +27,33 @@ function onFileChange(file) {
 function parseValues(value) {
   try {
     const parsed = JSON.parse(value)
-    return Array.isArray(parsed) ? parsed.map((item) => Number(item)) : []
+    return Array.isArray(parsed) ? parsed.map((item) => Number(item)).filter((item) => Number.isFinite(item)) : []
   } catch (error) {
     return []
   }
 }
 
+function summarizeValues(value, limit = 6) {
+  const values = parseValues(value)
+  return values.slice(0, limit).join(', ') || '暂无数据'
+}
+
 function renderWaveChart() {
   const el = document.getElementById('patient-wave-chart')
   if (!el) return
+
   if (!chartInstance.value) {
     chartInstance.value = echarts.init(el)
   }
 
   const selected = records.value[0]
   const values = parseValues(selected?.values || '[]')
+
+  if (!values.length) {
+    chartInstance.value.clear()
+    return
+  }
+
   const option = {
     animation: false,
     grid: { left: 40, right: 10, top: 20, bottom: 30 },
@@ -70,9 +82,7 @@ async function loadData() {
     ])
     records.value = recordRes.data.items || []
     schedule.value = scheduleRes.data.items || []
-    if (records.value.length) {
-      renderWaveChart()
-    }
+    renderWaveChart()
   } catch (error) {
     ElMessage.error('加载患者数据失败')
   }
@@ -112,7 +122,10 @@ onMounted(() => {
 })
 
 onBeforeUnmount(() => {
-  if (chartInstance.value) chartInstance.value.dispose()
+  if (chartInstance.value) {
+    chartInstance.value.dispose()
+    chartInstance.value = null
+  }
 })
 </script>
 
@@ -145,11 +158,12 @@ onBeforeUnmount(() => {
               <el-table-column prop="created_at" label="采集时间" />
               <el-table-column label="波形值">
                 <template #default="scope">
-                  <span>{{ JSON.parse(scope.row.values).slice(0, 6).join(', ') }}</span>
+                  <span>{{ summarizeValues(scope.row.values) }}</span>
                 </template>
               </el-table-column>
             </el-table>
           </div>
+          <div v-else class="empty-state">暂无可展示的生理数据记录</div>
         </div>
       </el-col>
 

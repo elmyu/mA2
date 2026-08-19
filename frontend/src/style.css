@@ -358,6 +358,16 @@ button, input, textarea, select {
   margin-top: 20px;
 }
 
+.empty-state {
+  margin-top: 18px;
+  padding: 18px 16px;
+  border-radius: 14px;
+  border: 1px dashed var(--border);
+  background: #f8fbf9;
+  color: var(--text-soft);
+  text-align: center;
+}
+
 .schedule-item,
 .log-item {
   display: flex;
