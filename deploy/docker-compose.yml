@@ -1,0 +1,23 @@
+version: '3.8'
+
+services:
+  backend:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile.backend
+    ports:
+      - '5002:5002'
+    environment:
+      PORT: '5002'
+    volumes:
+      - ../backend/data:/app/backend/data
+      - ../backend/uploads:/app/backend/uploads
+
+  frontend:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile.frontend
+    ports:
+      - '4177:4177'
+    depends_on:
+      - backend
