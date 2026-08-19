@@ -1,5 +1,5 @@
 <script setup>
-import { onMounted, ref } from 'vue'
+import { computed, onMounted, ref } from 'vue'
 import api from '../api'
 import { ElMessage } from 'element-plus'
 
@@ -7,6 +7,12 @@ const users = ref([])
 const devices = ref([])
 const userForm = ref({ username: '', password: '123456', real_name: '', role: 'patient' })
 const deviceForm = ref({ name: '', status: 'online', calibration_date: '2025-08-01', department: 'ICU', model: 'Model-A', description: '' })
+
+const adminStats = computed(() => [
+  { label: '用户数', value: users.value.length, tone: 'green' },
+  { label: '设备数', value: devices.value.length, tone: 'blue' },
+  { label: '在线率', value: `${Math.max(0, Math.round((devices.value.filter((item) => item.status === 'online').length / Math.max(devices.value.length, 1)) * 100))}%`, tone: 'amber' },
+])
 
 async function loadData() {
   try {
@@ -78,6 +84,13 @@ onMounted(() => {
 
 <template>
   <div class="page-wrap">
+    <div class="stats-grid">
+      <div v-for="item in adminStats" :key="item.label" class="stat-card" :class="item.tone">
+        <div class="stat-label">{{ item.label }}</div>
+        <div class="stat-value">{{ item.value }}</div>
+      </div>
+    </div>
+
     <el-row :gutter="20">
       <el-col :span="12">
         <div class="panel">
@@ -105,7 +118,7 @@ onMounted(() => {
                 <el-option label="管理员" value="admin" />
               </el-select>
             </el-form-item>
-            <el-button type="primary" @click="handleCreateUser">新增用户</el-button>
+            <el-button type="primary" class="full-width" @click="handleCreateUser">新增用户</el-button>
           </el-form>
 
           <el-table :data="users" stripe class="mt-20">
@@ -154,7 +167,7 @@ onMounted(() => {
             <el-form-item label="说明">
               <el-input v-model="deviceForm.description" type="textarea" :rows="2" />
             </el-form-item>
-            <el-button type="success" @click="handleCreateDevice">新增设备</el-button>
+            <el-button type="success" class="full-width" @click="handleCreateDevice">新增设备</el-button>
           </el-form>
 
           <el-table :data="devices" stripe class="mt-20">

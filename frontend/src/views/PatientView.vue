@@ -11,6 +11,15 @@ const schedule = ref([])
 const uploadFile = ref(null)
 const chartInstance = ref(null)
 
+const signalSummary = computed(() => {
+  const items = records.value || []
+  return [
+    { label: '总记录数', value: items.length, tone: 'green' },
+    { label: '采样类型', value: new Set(items.map((item) => item.signal_type)).size, tone: 'blue' },
+    { label: '医生安排', value: schedule.value.length, tone: 'amber' },
+  ]
+})
+
 function onFileChange(file) {
   uploadFile.value = file.raw
 }
@@ -38,14 +47,16 @@ function renderWaveChart() {
     grid: { left: 40, right: 10, top: 20, bottom: 30 },
     xAxis: { type: 'category', data: values.map((_item, index) => index) },
     yAxis: { type: 'value', min: -0.2, max: 1.5 },
-    series: [{
-      data: values,
-      type: 'line',
-      smooth: true,
-      symbol: 'none',
-      lineStyle: { color: '#5bc0de', width: 2 },
-      areaStyle: { color: 'rgba(91, 192, 222, 0.12)' },
-    }],
+    series: [
+      {
+        data: values,
+        type: 'line',
+        smooth: true,
+        symbol: 'none',
+        lineStyle: { color: '#4f8f65', width: 2 },
+        areaStyle: { color: 'rgba(79, 143, 101, 0.12)' },
+      },
+    ],
   }
 
   chartInstance.value.setOption(option)
@@ -107,6 +118,13 @@ onBeforeUnmount(() => {
 
 <template>
   <div class="page-wrap">
+    <div class="stats-grid">
+      <div v-for="item in signalSummary" :key="item.label" class="stat-card" :class="item.tone">
+        <div class="stat-label">{{ item.label }}</div>
+        <div class="stat-value">{{ item.value }}</div>
+      </div>
+    </div>
+
     <el-row :gutter="20">
       <el-col :span="18">
         <div class="panel">

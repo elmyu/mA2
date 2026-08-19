@@ -14,6 +14,12 @@ const form = ref({
   end_time: '',
 })
 
+const doctorStats = computed(() => [
+  { label: '患者样本', value: patientRecords.value.length, tone: 'green' },
+  { label: '设备台账', value: devices.value.length, tone: 'blue' },
+  { label: '预约总数', value: appointments.value.length, tone: 'amber' },
+])
+
 async function loadData() {
   try {
     const [deviceRes, patientRes, appointmentRes] = await Promise.all([
@@ -65,6 +71,13 @@ onMounted(() => {
 
 <template>
   <div class="page-wrap">
+    <div class="stats-grid">
+      <div v-for="item in doctorStats" :key="item.label" class="stat-card" :class="item.tone">
+        <div class="stat-label">{{ item.label }}</div>
+        <div class="stat-value">{{ item.value }}</div>
+      </div>
+    </div>
+
     <el-row :gutter="20">
       <el-col :span="16">
         <div class="panel">
@@ -91,7 +104,7 @@ onMounted(() => {
       </el-col>
 
       <el-col :span="8">
-        <div class="panel">
+        <div class="panel side-panel">
           <div class="panel-header compact">
             <h3>设备预约</h3>
           </div>
@@ -107,7 +120,7 @@ onMounted(() => {
             <el-form-item label="结束时间">
               <el-input v-model="form.end_time" type="datetime-local" />
             </el-form-item>
-            <el-button type="primary" @click="handleReserve">提交预约</el-button>
+            <el-button type="primary" class="full-width" @click="handleReserve">提交预约</el-button>
           </el-form>
         </div>
       </el-col>
@@ -131,7 +144,7 @@ onMounted(() => {
       </el-col>
 
       <el-col :span="8">
-        <div class="panel">
+        <div class="panel side-panel">
           <div class="panel-header compact">
             <h3>预约日志</h3>
           </div>
